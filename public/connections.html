@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connections · The Startup Factory</title><style>:root{--bg:#fff;--fg:#111;--mut:#666;--card:#fafafa;--line:#e5e5e5;--or:#ff6a00;--or2:#e85d00;--blk:#0a0a0a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0a0a;--fg:#f5f5f5;--mut:#a3a3a3;--card:#161616;--line:#2a2a2a;--or:#ff8a33;--or2:#ff7a1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--or2);text-decoration:none}a:hover{text-decoration:underline}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{font-weight:800;color:var(--fg)}.logo b{color:var(--or)}
+.nav .links{display:flex;gap:16px;align-items:center;font-size:15px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:10px 18px;font:600 15px system-ui;cursor:pointer;background:var(--or);color:#000}
+.btn:hover{background:var(--or2);text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.authwrap{min-height:calc(100vh - 60px);display:grid;place-items:center;padding:24px 16px}
+.auth{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.auth h1{margin:0 0 4px;font-size:26px}.auth p.sub{margin:0 0 20px;color:var(--mut)}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:16px system-ui}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--or);border-color:transparent}
+.err{color:#d93025;font-size:14px;margin-top:10px;min-height:20px}
+.auth .btn{width:100%;margin-top:18px}
+.alt{text-align:center;margin-top:16px;font-size:14px;color:var(--mut)}
+.note{font-size:12px;color:var(--mut);margin-top:14px;text-align:center}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+.hero h1{margin:0;font-size:32px}.hero h1 span{color:var(--or)}.hero p{color:var(--mut);margin:6px 0 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:22px 0 14px;padding-bottom:4px}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:8px 16px;cursor:pointer;font:600 14px system-ui}
+.tab.on{background:var(--blk);color:#fff;border-color:var(--or)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.filters>*{flex:1 1 150px;min-width:130px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:17px}.card .meta{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:rgba(255,106,0,.14);color:var(--or2);margin:0 4px 4px 0}
+.row{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.empty{color:var(--mut);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--blk);color:#fff;border-left:4px solid var(--or);padding:12px 18px;border-radius:10px;font-size:14px;z-index:20;max-width:90vw}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px;z-index:15}
+.modal .box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;width:100%;max-width:420px}
+.modal h2{margin:0 0 6px}
+.banner{background:var(--blk);color:#fff;border-radius:12px;padding:12px 16px;font-size:14px;margin-top:18px;border-left:4px solid var(--or)}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--or);color:#000;display:grid;place-items:center;font-weight:800}
+.top{display:flex;gap:12px;align-items:center}
+.feedpost{border-top:1px solid var(--line);padding-top:8px;font-size:14px}
+</style></head>
+<body>
+<div class="nav"><a class="logo" href="index.html">The Startup <b>Factory</b></a><div class="links"><a href="index.html">Home</a></div></div>
+<div class="wrap">
+<div class="hero"><h1>Connections: <span>find your people</span></h1><p>Co-founders, mentors, investors, communities and events, in one place.</p></div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="filters" class="filters"></div>
+<div id="view"></div>
+<div class="banner">Demo data: all profiles, mentors, investors and events below are fictional samples, and bookings and payments are simulated. No real money moves.</div>
+</div>
+<script>
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function lsGet(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var KEY='sf_connections_demo';
+var st=lsGet(KEY,{like:{},pass:{},book:{},intro:{},join:{},rsvp:{}});
+function persist(){lsSet(KEY,st)}
+function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
+function uniq(a){return a.filter(function(v,i){return a.indexOf(v)===i})}
+function sel(id,label,opts){return '<select id="'+id+'" aria-label="'+label+'"><option value="">'+label+'</option>'+opts.map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'</select>'}
+function initials(n){return n.split(' ').map(function(x){return x[0]}).slice(0,2).join('')}
+
+var D={
+founders:[
+ {id:'f1',name:'Aarav Mehta',skill:'Tech',city:'Delhi',stage:'Idea',interest:'AI',bio:'Full-stack dev, ex-intern at a fintech. Wants a sales-minded partner.'},
+ {id:'f2',name:'Ishita Rao',skill:'Design',city:'Bengaluru',stage:'MVP',interest:'D2C',bio:'Product designer building a skincare brand, looking for a tech co-founder.'},
+ {id:'f3',name:'Kabir Singh',skill:'Sales',city:'Delhi',stage:'Early revenue',interest:'SaaS',bio:'Sold B2B software for 4 years. Has 3 pilot customers lined up.'},
+ {id:'f4',name:'Meera Iyer',skill:'Tech',city:'Chennai',stage:'Idea',interest:'EdTech',bio:'ML student exploring tutoring tools for Tier 2 colleges.'},
+ {id:'f5',name:'Rohan Gupta',skill:'Tech',city:'Delhi',stage:'MVP',interest:'FinTech',bio:'Building a student budgeting app, needs design and growth help.'},
+ {id:'f6',name:'Sana Khan',skill:'Sales',city:'Mumbai',stage:'Idea',interest:'D2C',bio:'Ran campus brand ambassador programs. Wants a builder to partner with.'},
+ {id:'f7',name:'Dev Malhotra',skill:'Design',city:'Delhi',stage:'Idea',interest:'AI',bio:'UX designer curious about AI assistants for small shops.'},
+ {id:'f8',name:'Tara Nair',skill:'Tech',city:'Pune',stage:'Early revenue',interest:'SaaS',bio:'Backend engineer with a small paying user base, looking for growth.'}],
+mentors:[
+ {id:'m1',name:'Neha Verma',role:'CA and startup finance',topics:'Fundraising, GST, bookkeeping',price:999},
+ {id:'m2',name:'Adv. Sameer Joshi',role:'Startup lawyer',topics:'Incorporation, founders agreement, IP',price:1499},
+ {id:'m3',name:'Pooja Arora',role:'Growth mentor, D2C',topics:'First 100 customers, ads, retention',price:799},
+ {id:'m4',name:'Vikram Sethi',role:'CTO coach',topics:'MVP scoping, hiring, architecture',price:1199},
+ {id:'m5',name:'Anjali Desai',role:'Product mentor',topics:'Customer interviews, roadmaps',price:699}],
+investors:[
+ {id:'i1',name:'Lotus Angels (sample)',ticket:'Under 25L',sector:'AI',stage:'Pre-seed',note:'Angel network backing student and first-time founders.'},
+ {id:'i2',name:'Ganga Ventures (sample)',ticket:'25L to 1Cr',sector:'FinTech',stage:'Seed',note:'Seed fund focused on payments and lending infrastructure.'},
+ {id:'i3',name:'Marigold Capital (sample)',ticket:'25L to 1Cr',sector:'D2C',stage:'Pre-seed',note:'Backs consumer brands with early traction.'},
+ {id:'i4',name:'Banyan Fund (sample)',ticket:'1Cr+',sector:'SaaS',stage:'Series A',note:'Growth-stage SaaS with repeatable sales.'},
+ {id:'i5',name:'Sprout Syndicate (sample)',ticket:'Under 25L',sector:'EdTech',stage:'Pre-seed',note:'Small cheques for education products.'}],
+groups:[
+ {id:'g1',name:'Delhi Founders',kind:'City',members:1240,desc:'Meetups and daily chat for Delhi NCR builders.',posts:['Anyone know a good CA near Nehru Place?','Hosting a coffee meetup this Saturday in Hauz Khas.']},
+ {id:'g2',name:'D2C Founders',kind:'Industry',members:860,desc:'Brand, supply chain and marketing for consumer startups.',posts:['What is your best performing channel under 10k a month?']},
+ {id:'g3',name:'AI Founders',kind:'Industry',members:2100,desc:'Building with LLMs, agents and data.',posts:['Share your favorite eval setup for chat products.','Looking for a design partner for an AI tutor.']},
+ {id:'g4',name:'Bengaluru Founders',kind:'City',members:1580,desc:'Largest founder chat in the south.',posts:['Co-working recommendations in Indiranagar?']},
+ {id:'g5',name:'Student Founders India',kind:'Community',members:3100,desc:'College builders sharing wins and asking for help.',posts:['Just got our first 10 users from a hostel WhatsApp group!']}],
+events:[
+ {id:'e1',name:'Delhi Founders Meetup',type:'Meetup',date:'2027-01-10',city:'Delhi',desc:'Casual evening with lightning talks.'},
+ {id:'e2',name:'Campus Demo Day',type:'Demo day',date:'2027-01-24',city:'Delhi',desc:'Ten student startups pitch to mentors and angels.'},
+ {id:'e3',name:'48-hour Build Weekend',type:'Hackathon',date:'2027-02-06',city:'Bengaluru',desc:'Team up and ship an MVP in a weekend.'},
+ {id:'e4',name:'Fundraising 101 Workshop',type:'Workshop',date:'2027-02-14',city:'Online',desc:'How pre-seed rounds work, with Q and A.'}]
+};
+
+var tab='founders';
+var TABS=[['founders','Founder matching'],['mentors','Mentors'],['investors','Investors'],['groups','Community'],['events','Events']];
+function renderTabs(){
+  document.getElementById('tabs').innerHTML=TABS.map(function(t){return '<button class="tab'+(t[0]===tab?' on':'')+'" role="tab" aria-selected="'+(t[0]===tab)+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){b.onclick=function(){tab=b.dataset.t;render()}});
+}
+function filterBar(html){var f=document.getElementById('filters');f.innerHTML=html;Array.prototype.forEach.call(f.querySelectorAll('select,input'),function(x){x.onchange=x.oninput=draw})}
+function val(id){var e=document.getElementById(id);return e?e.value:''}
+function render(){renderTabs();
+  if(tab==='founders')filterBar(sel('fs','Skill',['Tech','Design','Sales'])+sel('fc','City',uniq(D.founders.map(function(x){return x.city}))) +sel('fg','Stage',['Idea','MVP','Early revenue'])+sel('fi','Interest',uniq(D.founders.map(function(x){return x.interest}))));
+  else if(tab==='mentors')filterBar('<input id="mq" placeholder="Search topic or name">');
+  else if(tab==='investors')filterBar(sel('it','Ticket size',['Under 25L','25L to 1Cr','1Cr+'])+sel('is','Sector',uniq(D.investors.map(function(x){return x.sector}))) +sel('ig','Stage',uniq(D.investors.map(function(x){return x.stage}))));
+  else if(tab==='groups')filterBar(sel('gk','Type',['City','Industry','Community']));
+  else filterBar(sel('et','Type',uniq(D.events.map(function(x){return x.type}))) +sel('ec','City',uniq(D.events.map(function(x){return x.city}))));
+  draw();
+}
+function grid(items){return items.length?'<div class="grid">'+items.join('')+'</div>':'<div class="empty">Nothing matches those filters. Try clearing one.</div>'}
+function draw(){
+  var v=document.getElementById('view'),h;
+  if(tab==='founders'){
+    var s=val('fs'),c=val('fc'),g=val('fg'),i=val('fi');
+    h=grid(D.founders.filter(function(x){return !st.pass[x.id]&&(!s||x.skill===s)&&(!c||x.city===c)&&(!g||x.stage===g)&&(!i||x.interest===i)}).map(function(x){
+      var liked=st.like[x.id];
+      return '<div class="card"><div class="top"><div class="avatar">'+esc(initials(x.name))+'</div><div><h3>'+esc(x.name)+'</h3><div class="meta">'+esc(x.city)+'</div></div></div><div><span class="tag">'+esc(x.skill)+'</span><span class="tag">'+esc(x.stage)+'</span><span class="tag">'+esc(x.interest)+'</span></div><div class="meta">'+esc(x.bio)+'</div><div class="row">'+(liked?'<button class="btn sm" disabled>Interested sent</button>':'<button class="btn sm" data-a="like" data-id="'+x.id+'">I am interested</button><button class="btn ghost sm" data-a="pass" data-id="'+x.id+'">Skip</button>')+'</div></div>'}));
+  }else if(tab==='mentors'){
+    var q=val('mq').toLowerCase();
+    h=grid(D.mentors.filter(function(x){return !q||(x.name+x.role+x.topics).toLowerCase().indexOf(q)>-1}).map(function(x){
+      var b=st.book[x.id];
+      return '<div class="card"><h3>'+esc(x.name)+'</h3><div class="meta">'+esc(x.role)+'</div><div class="meta">'+esc(x.topics)+'</div><div><span class="tag">30 min</span><span class="tag">Rs '+x.price+'</span></div><div class="row">'+(b?'<button class="btn sm" disabled>Booked: '+esc(b)+'</button>':'<button class="btn sm" data-a="book" data-id="'+x.id+'">Book a slot</button>')+'</div></div>'}));
+  }else if(tab==='investors'){
+    var t=val('it'),sc=val('is'),sg=val('ig');
+    h=grid(D.investors.filter(function(x){return(!t||x.ticket===t)&&(!sc||x.sector===sc)&&(!sg||x.stage===sg)}).map(function(x){
+      return '<div class="card"><h3>'+esc(x.name)+'</h3><div><span class="tag">'+esc(x.ticket)+'</span><span class="tag">'+esc(x.sector)+'</span><span class="tag">'+esc(x.stage)+'</span></div><div class="meta">'+esc(x.note)+'</div><div class="row">'+(st.intro[x.id]?'<button class="btn sm" disabled>Intro requested</button>':'<button class="btn sm" data-a="intro" data-id="'+x.id+'">Request warm intro</button>')+'</div></div>'}));
+  }else if(tab==='groups'){
+    var k=val('gk');
+    h=grid(D.groups.filter(function(x){return !k||x.kind===k}).map(function(x){
+      var j=st.join[x.id];
+      return '<div class="card"><h3>'+esc(x.name)+'</h3><div><span class="tag">'+esc(x.kind)+'</span><span class="tag">'+(x.members+(j?1:0)).toLocaleString()+' members</span></div><div class="meta">'+esc(x.desc)+'</div>'+x.posts.map(function(p){return '<div class="feedpost">'+esc(p)+'</div>'}).join('')+'<div class="row"><button class="btn'+(j?' ghost':'')+' sm" data-a="join" data-id="'+x.id+'">'+(j?'Joined (leave)':'Join group')+'</button></div></div>'}));
+  }else{
+    var et=val('et'),ec=val('ec');
+    h=grid(D.events.filter(function(x){return(!et||x.type===et)&&(!ec||x.city===ec)}).map(function(x){
+      var r=st.rsvp[x.id];
+      return '<div class="card"><h3>'+esc(x.name)+'</h3><div><span class="tag">'+esc(x.type)+'</span><span class="tag">'+esc(x.city)+'</span></div><div class="meta">'+new Date(x.date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+'</div><div class="meta">'+esc(x.desc)+'</div><div class="row"><button class="btn'+(r?' ghost':'')+' sm" data-a="rsvp" data-id="'+x.id+'">'+(r?'Going (cancel RSVP)':'RSVP')+'</button></div></div>'}));
+  }
+  v.innerHTML=h;
+  Array.prototype.forEach.call(v.querySelectorAll('[data-a]'),function(b){b.onclick=function(){act(b.dataset.a,b.dataset.id)}});
+}
+function find(l,id){return D[l].filter(function(x){return x.id===id})[0]}
+function act(a,id){
+  if(a==='like'){st.like[id]=1;toast('Interest sent to '+find('founders',id).name+'. If they like you back, you will match.');}
+  else if(a==='pass'){st.pass[id]=1}
+  else if(a==='join'){if(st.join[id])delete st.join[id];else{st.join[id]=1;toast('Joined '+find('groups',id).name)}}
+  else if(a==='rsvp'){if(st.rsvp[id])delete st.rsvp[id];else{st.rsvp[id]=1;toast('RSVP confirmed for '+find('events',id).name)}}
+  else if(a==='intro'){return introModal(id)}
+  else if(a==='book'){return bookModal(id)}
+  persist();draw();
+}
+function modal(html){var m=document.createElement('div');m.className='modal';m.innerHTML='<div class="box" role="dialog" aria-modal="true">'+html+'</div>';document.body.appendChild(m);
+  m.addEventListener('click',function(e){if(e.target===m)m.remove()});return m}
+function bookModal(id){
+  var x=find('mentors',id),slots=['Mon 11:00 AM','Tue 4:30 PM','Wed 6:00 PM','Fri 10:00 AM'];
+  var m=modal('<h2>Book '+esc(x.name)+'</h2><p class="meta">30-minute session, Rs '+x.price+'. Payment is simulated in this demo.</p><label for="sl">Pick a slot</label><select id="sl">'+slots.map(function(s){return '<option>'+s+'</option>'}).join('')+'</select><div class="row" style="margin-top:16px"><button class="btn" id="ok">Confirm and pay Rs '+x.price+'</button><button class="btn ghost" id="no">Cancel</button></div>');
+  m.querySelector('#no').onclick=function(){m.remove()};
+  m.querySelector('#ok').onclick=function(){st.book[id]=m.querySelector('#sl').value;persist();m.remove();toast('Booked '+x.name+' for '+st.book[id]);draw()};
+}
+function introModal(id){
+  var x=find('investors',id);
+  var m=modal('<h2>Warm intro to '+esc(x.name)+'</h2><p class="meta">Tell them in one or two lines what you are building.</p><label for="pitch">Your pitch</label><textarea id="pitch" rows="4" maxlength="400"></textarea><div class="err" id="ie"></div><div class="row" style="margin-top:12px"><button class="btn" id="ok">Send request</button><button class="btn ghost" id="no">Cancel</button></div>');
+  m.querySelector('#no').onclick=function(){m.remove()};
+  m.querySelector('#ok').onclick=function(){var p=m.querySelector('#pitch').value.trim();if(p.length<20){m.querySelector('#ie').textContent='Please write at least 20 characters.';return}
+    st.intro[id]=1;persist();m.remove();toast('Intro request saved. In the live product, a mutual connection would be asked to introduce you.');draw()};
+}
+render();
+</script></body></html>
