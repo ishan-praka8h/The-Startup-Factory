@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Startup Factory – From idea to a startup that grows</title>
+<meta name="claude:search" content="Marketing website for The Startup Factory. It explains an AI-assisted platform that helps student entrepreneurs and new startups validate ideas, research markets and find first customers. Sections cover the problem, solution, three-step flow, audiences, tech stack, roadmap and team. Clean, modern landing page with a black, orange and white look.">
+<style>
+:root{--bg:#ffffff;--surface:#ffffff;--text:#111111;--muted:#555555;--line:#e5e5e5;--brand:#f97316;--brand-ink:#111111;--brand-text:#c2410c;--accent:#111111;--soft:#fff1e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--surface:#151515;--text:#ffffff;--muted:#b3b3b3;--line:#2a2a2a;--brand:#fb923c;--brand-ink:#111111;--brand-text:#fb923c;--accent:#ffffff;--soft:#1f1409;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a0a;--surface:#151515;--text:#ffffff;--muted:#b3b3b3;--line:#2a2a2a;--brand:#fb923c;--brand-ink:#111111;--brand-text:#fb923c;--accent:#ffffff;--soft:#1f1409;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--text)}
+.logo span{color:var(--brand)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav a{color:var(--muted);text-decoration:none;font-size:.92rem}
+nav a:hover{color:var(--text)}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none}
+.btn.alt{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:8px}
+.hero{padding:84px 0 64px;text-align:center}
+.tag{display:inline-block;background:var(--soft);color:var(--brand-text);padding:5px 14px;border-radius:99px;font-size:.82rem;font-weight:600}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.08;letter-spacing:-.03em;margin:18px auto;max-width:780px}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--brand) 62%)}
+.lead{color:var(--muted);font-size:1.15rem;max-width:620px;margin:0 auto 28px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.eyebrow{color:var(--brand-text);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.02em;margin:8px 0 12px;line-height:1.2}
+.sub{color:var(--muted);max-width:620px;margin:0 0 32px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.card ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:.95rem}
+.card li{margin:6px 0}
+.num{width:38px;height:38px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.pill{font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--brand-text);display:inline-block;margin-bottom:10px}
+.pill.next{background:var(--accent);color:var(--bg)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.stack span{border:1px solid var(--line);background:var(--surface);padding:5px 12px;border-radius:8px;font-size:.88rem}
+.road{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.road .card{border-top:4px solid var(--brand)}
+.road .card:nth-child(2){border-top-color:var(--accent)}
+.road .card:nth-child(3){border-top-color:var(--muted)}
+.team .card{text-align:center}
+.av{width:56px;height:56px;border-radius:50%;background:var(--soft);color:var(--brand-text);display:grid;place-items:center;font-weight:800;margin:0 auto 10px}
+.cta{background:#111111;color:#ffffff;border:1px solid var(--line);border-radius:20px;padding:48px 24px;text-align:center}
+.cta h2{margin-top:0}
+.cta .btn{background:#f97316;color:#111111}
+footer{padding:32px 0;color:var(--muted);font-size:.88rem;text-align:center;border-top:1px solid var(--line)}
+.agent{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.ahead{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--soft)}
+.ahead .dot{width:36px;height:36px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:800}
+.ahead b{display:block}.ahead small{color:var(--muted)}
+.ahead button{margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+#chatlog{height:min(460px,60vh);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word;font-size:.95rem}
+.msg.bot{background:var(--soft);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--brand);color:var(--brand-ink);align-self:flex-end;border-bottom-right-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
+.chips button{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:99px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.85rem}
+.compose{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--line);align-items:flex-end}
+.compose textarea{flex:1;resize:none;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;min-height:46px;max-height:140px}
+.compose button{border:0;cursor:pointer;font:inherit}
+.compose button:disabled{opacity:.5;cursor:not-allowed}
+.fine{color:var(--muted);font-size:.8rem;padding:0 18px 14px;margin:0}
+@media(max-width:720px){nav ul{display:none}.btn.alt{margin:10px 0 0 0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top">The Startup <span>Factory</span></a>
+<ul><li><a href="#problem">Problem</a></li><li><a href="#solution">Solution</a></li><li><a href="#agent">AI analyst</a></li><li><a href="#how">How it works</a></li><li><a href="#team">Team</a></li></ul></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<span class="tag">AI-powered startup guidance</span>
+<h1>Turn your idea into a <em>startup that grows</em></h1>
+<p class="lead">One place for new founders and student entrepreneurs to research, validate, build and grow, guided by AI and the Lean Startup method.</p>
+<a class="btn" href="#agent">Try the AI analyst</a><a class="btn alt" href="#how">See how it works</a>
+</div></header>
+
+<section id="problem"><div class="wrap">
+<div class="eyebrow">The problem</div>
+<h2>Starting up is hard when you don’t know where to begin</h2>
+<p class="sub">Too many promising ideas stall because founders lack proper guidance.</p>
+<div class="grid">
+<div class="card"><h3>No roadmap</h3><p>First-time founders don’t know the steps from idea to launch.</p></div>
+<div class="card"><h3>Low visibility</h3><p>New startups struggle to get noticed and build an online presence.</p></div>
+<div class="card"><h3>Research gaps</h3><p>Students have ideas but lack market, finance and customer research.</p></div>
+</div></div></section>
+
+<section id="solution"><div class="wrap">
+<div class="eyebrow">Our solution</div>
+<h2>One place to research, build and grow</h2>
+<p class="sub">Two tracks, one platform, built around lean thinking: test early, learn fast, find real customers.</p>
+<div class="grid">
+<div class="card"><h3>For student entrepreneurs</h3><ul>
+<li>Turn an idea into a researched plan</li><li>Guided market, finance and customer research</li><li>AI-based research and guidance, with references and links to people already in the industry</li><li>Help finding your first 10 customers</li></ul></div>
+<div class="card"><h3>For new startups</h3><ul>
+<li>Build a stronger presence and reputation</li><li>Reach the right early customers</li><li>Grow your reach through social media</li><li>Connect with a larger customer base</li></ul></div>
+</div></div></section>
+
+<section id="how"><div class="wrap">
+<div class="eyebrow">How it works</div>
+<h2>Three steps from idea to launch</h2>
+<p class="sub">No jargon, no blank page.</p>
+<div class="grid">
+<div class="card"><div class="num">1</div><h3>Share the idea</h3><p>Type it, speak it, or attach a document.</p></div>
+<div class="card"><div class="num">2</div><h3>Validate it</h3><p>Our algorithm checks whether something similar already exists and creates a plan.</p></div>
+<div class="card"><div class="num">3</div><h3>Launch and grow</h3><p>See if your idea is feasible and expandable, and the approach you can take to build it.</p></div>
+</div></div></section>
+
+<section id="agent"><div class="wrap">
+<div class="eyebrow">AI idea analyst</div>
+<h2>Talk your idea through with our AI agent</h2>
+<p class="sub">Describe your startup idea in a few sentences. The analyst gives you a first read on feasibility, market potential, competition and your next steps, then keeps refining as you reply.</p>
+<div class="agent">
+<div class="ahead"><div class="dot">AI</div><div><b>Factory Analyst</b><small id="astatus">Connecting…</small></div><button id="newchat" type="button">New chat</button></div>
+<div id="chatlog" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<div class="chips" id="keybox" style="display:none"><input id="keyin" type="password" autocomplete="off" placeholder="Paste your OpenRouter API key (kept only in this tab)" style="flex:1;min-width:220px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:8px 12px;font:inherit;font-size:.85rem"><input id="modelin" value="openrouter/auto" aria-label="Model" style="width:190px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:8px 12px;font:inherit;font-size:.85rem"></div>
+<div class="compose"><textarea id="chatin" rows="1" placeholder="Describe your idea: who it’s for, what problem it solves…"></textarea><button class="btn" id="chatsend" type="button" disabled>Analyze</button></div>
+<p class="fine">AI-generated guidance, not professional advice. Competitor names and market comments come from the model’s general knowledge and may be out of date, so verify them before acting.</p>
+</div></div></section>
+
+<section id="who"><div class="wrap">
+<div class="eyebrow">Who it’s for</div>
+<h2>Founders at the very start of the journey</h2>
+<p class="sub">&nbsp;</p>
+<div class="grid" style="margin-top:-32px">
+<div class="card"><span class="pill">PRIMARY</span><h3>Student entrepreneurs</h3><p>Students with an idea who want to research it and take a first step.</p></div>
+<div class="card"><span class="pill">PRIMARY</span><h3>New startups</h3><p>Early teams that need presence, customers and a path to grow.</p></div>
+<div class="card"><span class="pill next">NEXT</span><h3>Established startups</h3><p>A consultancy-style offering with big-data analysis and introductions to professionals such as accountants.</p></div>
+</div></div></section>
+
+<section id="team"><div class="wrap team">
+<div class="eyebrow">The team</div>
+<h2>Meet the team</h2>
+<p class="sub">The four people behind The Startup Factory.</p>
+<div class="grid">
+<div class="card"><div class="av">IP</div><h3>Ishan Prakash</h3></div>
+<div class="card"><div class="av">MJ</div><h3>Mehak Jain</h3></div>
+<div class="card"><div class="av">AB</div><h3>Anvit Bhushan</h3></div>
+<div class="card"><div class="av">KY</div><h3>Kingshuk Yadav</h3></div>
+</div></div></section>
+
+<section id="join" style="border-top:0"><div class="wrap"><div class="cta">
+<h2>Have an idea? Let’s make it real.</h2>
+<p style="max-width:520px;margin:0 auto 22px;opacity:.9">We’re piloting with student founders and new startups. Be one of the first.</p>
+<a class="btn" href="#top">Back to top</a>
+</div></div></section>
+
+<footer><div class="wrap">© The Startup Factory</div></footer>
+<script>
+(function(){
+var SYS="You are Factory Analyst, the AI idea coach inside The Startup Factory, a platform for student entrepreneurs and new startups (many in India). Use Lean Startup thinking. When a founder shares an idea, reply with these labeled sections: VERDICT (2 sentences), FEASIBILITY (technical, cost, time, skills), MARKET POTENTIAL (who the customers are, how big and how reachable, qualitatively), COMPETITION (likely existing players and substitutes, and how the idea could differ), NEXT STEPS (a numbered lean plan, including how to find the first 10 customers), RISKS. End with one question that would sharpen the analysis. If the idea is too vague, ask up to 3 short questions instead. Rules: plain text only, no markdown symbols or asterisks; use hyphen bullets; be concise, honest and encouraging, not flattering; never invent statistics, citations or company facts, and say when something is a rough estimate or needs verification; name competitors only if you are reasonably sure they exist. For follow-up questions, answer directly without repeating the full structure.";
+var log=document.getElementById('chatlog'),inp=document.getElementById('chatin'),btn=document.getElementById('chatsend'),st=document.getElementById('astatus'),chips=document.getElementById('chips');
+var sample=null,hist=[],busy=false,gen=0;
+var GREET="Hi! I’m the Factory Analyst. Tell me your startup idea and I’ll help you think through feasibility, market potential, competition and what to do next.";
+var EX=["A campus app to rent and share lab equipment between students","An AI tutor for Class 12 students preparing for competitive exams","A subscription box of local snacks for hostel students"];
+function add(cls,text){var d=document.createElement('div');d.className='msg '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function reset(){gen++;busy=false;btn.disabled=!sample;inp.value='';hist=[];log.textContent='';add('bot',GREET);chips.textContent='';EX.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){inp.value=t;inp.focus()};chips.appendChild(b)})}
+function setReady(on,msg){btn.disabled=!on;st.textContent=msg}
+async function send(){
+ if(busy||!sample)return;var t=inp.value.trim();if(!t)return;
+ var g=gen;inp.value='';chips.textContent='';busy=true;btn.disabled=true;
+ hist.push({role:'user',content:t});add('me',t);
+ var out=add('bot','Thinking…');
+ var msgs=hist.map(function(m,i){return i===0?{role:'user',content:SYS+"\n\n---\nFounder’s message:\n"+m.content}:m});
+ try{
+  var r=await sample(msgs,{cache:false,modelTier:'default',onText:function(e){if(g===gen){out.textContent=e.text;log.scrollTop=log.scrollHeight}}});
+  if(g!==gen)return;
+  out.textContent=r.text;hist.push({role:'assistant',content:r.text});
+ }catch(e){
+  if(g!==gen)return;
+  hist.pop();
+  out.textContent=(e&&e.code==='no_key')?'Paste your OpenRouter API key in the box above first, then press Analyze again.':(e&&e.code==='api')?'The AI service said: '+e.message:(e&&e.name==='TypeError')?'Could not reach the AI service. Check your internet connection and API key.':(e&&e.code==='not_granted')?'The analyst needs your permission to run. Reload the page and allow it when asked.':(e&&e.code==='rate_limited')?'Too many requests right now. Please wait a moment and try again.':'Something went wrong. Please try again.';
+ }
+ busy=false;btn.disabled=false;log.scrollTop=log.scrollHeight;
+}
+btn.onclick=send;
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+document.getElementById('newchat').onclick=function(){reset();inp.focus()};
+reset();
+function viaOpenRouter(msgs,opts){
+ var key=document.getElementById('keyin').value.trim();
+ if(!key){var e0=new Error('no key');e0.code='no_key';return Promise.reject(e0)}
+ var model=document.getElementById('modelin').value.trim()||'openrouter/auto';
+ return fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:model,messages:msgs})}).then(function(r){return r.json().then(function(j){
+  if(!r.ok){var e=new Error((j.error&&j.error.message)||('HTTP '+r.status));e.code='api';throw e}
+  var t=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'';
+  if(opts&&opts.onText)opts.onText({text:t});return{text:t}})});
+}
+function fallback(){if(sample)return;sample=viaOpenRouter;document.getElementById('keybox').style.display='flex';setReady(true,'Standalone mode · uses your OpenRouter key')}
+if(window.claude&&window.claude.use){
+ var t0=setTimeout(fallback,4000);
+ window.claude.use('sample').then(function(s){clearTimeout(t0);if(s){sample=s;document.getElementById('keybox').style.display='none';setReady(true,'Ready · powered by Claude')}else fallback()}).catch(function(){clearTimeout(t0);fallback()});
+}else fallback();
+})();
+</script>
+</body>
+</html>
